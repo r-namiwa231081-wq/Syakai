@@ -1,0 +1,2170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>メディアの特ちょうを調べよう｜小学5年 社会科</title>
+  <style>
+    /* =========================================
+       基本設定・カラーパレット（ユニバーサルデザイン配慮）
+       ========================================= */
+    :root {
+      --bg-cream: #FFFDF7;
+      --bg-card: #FFFFFF;
+      --header-orange: #FCE4B8;
+      --header-orange-dark: #F3C677;
+      --accent-orange: #E67E22;
+      --accent-orange-hover: #D35400;
+      --pastel-green: #E8F5E9;
+      --accent-green: #2E7D32;
+      --pastel-blue: #E3F2FD;
+      --accent-blue: #1565C0;
+      --pastel-yellow: #FFF9C4;
+      --border-color: #D7CCC8;
+      --text-main: #2D2A26;
+      --text-sub: #5D574F;
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "UD Digi Kyokasho N-R", "UD デジタル 教科書体 N-R", "Hiragino Maru Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.7;
+      font-size: 16px;
+      padding-bottom: 40px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ふりがな表示制御 */
+    body.hide-furigana rt {
+      display: none;
+    }
+
+    ruby {
+      ruby-align: center;
+    }
+
+    rt {
+      font-size: 0.58em;
+      color: #4E4A44;
+      font-weight: normal;
+    }
+
+    /* =========================================
+       ヘッダー・ツールバー
+       ========================================= */
+    .app-header {
+      background: linear-gradient(135deg, #FFF3D6 0%, #FCE4B8 100%);
+      border-bottom: 3px solid var(--header-orange-dark);
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .title-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .unit-badge {
+      background-color: var(--accent-orange);
+      color: #fff;
+      font-weight: bold;
+      font-size: 0.85rem;
+      padding: 4px 10px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .app-title {
+      font-size: 1.35rem;
+      font-weight: bold;
+      color: #4A3520;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* 汎用ボタンデザイン */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 2px solid transparent;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+      min-height: 44px;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-furigana {
+      background-color: #fff;
+      border-color: #B0BEC5;
+      color: var(--text-main);
+    }
+    .btn-furigana.active {
+      background-color: var(--pastel-blue);
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
+    .btn-hint {
+      background-color: var(--pastel-yellow);
+      border-color: #FBC02D;
+      color: #795548;
+    }
+    .btn-hint:hover {
+      background-color: #FFF59D;
+    }
+
+    .btn-image {
+      background-color: var(--pastel-green);
+      border-color: var(--accent-green);
+      color: var(--accent-green);
+    }
+    .btn-image:hover {
+      background-color: #C8E6C9;
+    }
+
+    .btn-print {
+      background-color: var(--accent-blue);
+      color: #fff;
+    }
+    .btn-print:hover {
+      background-color: #0D47A1;
+    }
+
+    .btn-reset {
+      background-color: #FFEBEE;
+      border-color: #EF9A9A;
+      color: #C62828;
+    }
+    .btn-reset:hover {
+      background-color: #FFCDD2;
+    }
+
+    /* =========================================
+       メインコンテナ・児童情報欄
+       ========================================= */
+    .main-container {
+      max-width: 1280px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+    }
+
+    .student-info-bar {
+      background-color: var(--bg-card);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 12px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .student-fields {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .field-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: bold;
+      font-size: 1rem;
+    }
+
+    .student-input {
+      border: 2px solid #CFD8DC;
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 1rem;
+      background-color: #FAFAFA;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .student-input:focus {
+      outline: none;
+      border-color: var(--accent-orange);
+      background-color: #FFF;
+    }
+
+    .input-sm {
+      width: 56px;
+      text-align: center;
+    }
+
+    .input-name {
+      width: 180px;
+    }
+
+    .save-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      color: var(--accent-green);
+      background-color: var(--pastel-green);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-weight: bold;
+    }
+
+    /* =========================================
+       表示モード切り替えタブ
+       ========================================= */
+    .mode-switcher {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+      background-color: #EFEBE9;
+      padding: 6px;
+      border-radius: var(--radius-lg);
+    }
+
+    .mode-tab {
+      flex: 1;
+      padding: 12px 16px;
+      border: none;
+      border-radius: var(--radius-md);
+      background-color: transparent;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: bold;
+      color: var(--text-sub);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .mode-tab.active {
+      background-color: #FFFFFF;
+      color: var(--accent-orange-hover);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* =========================================
+       モード1：1つずつ入力する（メディアタブ）
+       ========================================= */
+    .media-tabs-nav {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 768px) {
+      .media-tabs-nav {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .media-tabs-nav .media-select-btn:last-child {
+        grid-column: span 2;
+      }
+    }
+
+    .media-select-btn {
+      background-color: #FFFFFF;
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 10px 8px;
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+
+    .media-select-btn:hover {
+      border-color: var(--accent-orange);
+      background-color: #FFF8E1;
+    }
+
+    .media-select-btn.active {
+      background-color: #FFF3E0;
+      border-color: var(--accent-orange);
+      border-width: 3px;
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .media-tab-icon {
+      width: 48px;
+      height: 40px;
+    }
+
+    .media-tab-label {
+      font-size: 1rem;
+      font-weight: bold;
+      color: var(--text-main);
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .status-badge {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 10px;
+      font-weight: bold;
+    }
+
+    .badge-empty {
+      background-color: #ECEFF1;
+      color: #607D8B;
+    }
+
+    .badge-partial {
+      background-color: #FFF9C4;
+      color: #F57F17;
+    }
+
+    .badge-done {
+      background-color: #C8E6C9;
+      color: #1B5E20;
+    }
+
+    /* 単一メディア入力カード */
+    .single-editor-card {
+      background-color: var(--bg-card);
+      border: 3px solid var(--header-orange-dark);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .single-card-header {
+      background-color: var(--header-orange);
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      border-bottom: 2px solid var(--header-orange-dark);
+    }
+
+    .single-media-identity {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .single-illustration-box {
+      background-color: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 8px 14px;
+      border: 2px solid #E0C097;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .single-media-title {
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: #3E2723;
+    }
+
+    .single-media-sub {
+      font-size: 0.95rem;
+      color: #5D4037;
+    }
+
+    .nav-arrows {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-nav {
+      background-color: #FFFFFF;
+      border: 2px solid #D7CCC8;
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-nav:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .single-card-body {
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .input-section {
+      background-color: #FAF8F5;
+      border: 2px solid #E6DFD5;
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: bold;
+      color: #3E2723;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-num {
+      background-color: var(--accent-orange);
+      color: #fff;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .section-guide {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+      background-color: #FFF;
+      padding: 4px 10px;
+      border-radius: 12px;
+      border: 1px solid #E0E0E0;
+    }
+
+    /* 伝達手段トグルボタン（複数選択） */
+    .means-selector-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .means-toggle-btn {
+      flex: 1 1 130px;
+      min-height: 52px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 2px solid #CFD8DC;
+      background-color: #FFFFFF;
+      font-family: inherit;
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: var(--text-sub);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .means-toggle-btn:hover {
+      border-color: var(--accent-blue);
+      background-color: #F5FAFF;
+    }
+
+    .means-toggle-btn.selected {
+      background-color: var(--pastel-blue);
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+      box-shadow: 0 2px 6px rgba(21, 101, 192, 0.2);
+    }
+
+    .check-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid #B0BEC5;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #fff;
+      font-size: 0.9rem;
+    }
+
+    .means-toggle-btn.selected .check-circle {
+      background-color: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #fff;
+    }
+
+    .selected-summary-bar {
+      background-color: #FFFFFF;
+      border: 2px dashed #90CAF9;
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.05rem;
+    }
+
+    .selected-summary-text {
+      font-weight: bold;
+      color: var(--accent-blue);
+    }
+
+    .selected-summary-text.empty {
+      color: #9E9E9E;
+      font-weight: normal;
+    }
+
+    /* 自由記述テキストエリア */
+    .worksheet-textarea {
+      width: 100%;
+      min-height: 105px;
+      padding: 12px 14px;
+      border: 2px solid #CFD8DC;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--text-main);
+      background-color: #FFFFFF;
+      resize: vertical;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .worksheet-textarea:focus {
+      outline: none;
+      border-color: var(--accent-orange);
+      box-shadow: 0 0 0 3px rgba(230, 126, 34, 0.15);
+    }
+
+    .two-col-questions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 768px) {
+      .two-col-questions {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* =========================================
+       モード2：いちらん表でくらべる（教科書スタイル）
+       ========================================= */
+    .table-mode-wrapper {
+      background-color: var(--bg-card);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow-x: auto;
+      box-shadow: var(--shadow-md);
+    }
+
+    .comparison-table {
+      width: 100%;
+      min-width: 1020px;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+      border: 2px solid #BCAAA4;
+      vertical-align: top;
+    }
+
+    .row-header-cell {
+      width: 115px;
+      background-color: #EFEBE9;
+      text-align: center;
+      vertical-align: middle !important;
+      padding: 12px 8px;
+      font-weight: bold;
+      font-size: 1rem;
+      color: #3E2723;
+    }
+
+    .media-col-header {
+      background-color: var(--header-orange);
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .media-col-title {
+      font-size: 1.05rem;
+      font-weight: bold;
+      color: #3E2723;
+      margin-bottom: 6px;
+      min-height: 2.6em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .media-col-svg {
+      background-color: #FFFFFF;
+      border-radius: var(--radius-sm);
+      padding: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #E0C097;
+    }
+
+    .table-means-cell {
+      background-color: #FFFDE7;
+      padding: 10px 8px;
+    }
+
+    .table-means-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+
+    .mini-chip-btn {
+      padding: 5px 8px;
+      font-size: 0.85rem;
+      font-family: inherit;
+      font-weight: bold;
+      border-radius: 6px;
+      border: 1.5px solid #B0BEC5;
+      background-color: #FFFFFF;
+      color: var(--text-sub);
+      cursor: pointer;
+      transition: all 0.1s;
+    }
+
+    .mini-chip-btn.selected {
+      background-color: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #FFFFFF;
+    }
+
+    .table-means-result {
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: bold;
+      color: var(--accent-blue);
+      background-color: #FFFFFF;
+      border-radius: 4px;
+      padding: 4px;
+      border: 1px solid #BBDEFB;
+    }
+
+    .table-textarea-cell {
+      background-color: #F4F8F4;
+      padding: 8px;
+    }
+
+    .table-textarea-cell.person-cell {
+      background-color: #F3F8FD;
+    }
+
+    .table-textarea-cell.reason-cell {
+      background-color: #FFF9F2;
+    }
+
+    .table-textarea {
+      width: 100%;
+      min-height: 120px;
+      border: 1.5px solid #CFD8DC;
+      border-radius: 6px;
+      padding: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      background-color: #FFFFFF;
+      resize: vertical;
+    }
+
+    .table-textarea:focus {
+      outline: none;
+      border-color: var(--accent-orange);
+    }
+
+    /* =========================================
+       モーダルウィンドウ（ヒント・確認ダイアログ・通知）
+       ========================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background-color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      max-width: 820px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      border: 3px solid var(--header-orange-dark);
+    }
+
+    .modal-header {
+      background-color: var(--header-orange);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--header-orange-dark);
+    }
+
+    .modal-title {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #3E2723;
+    }
+
+    .modal-close-btn {
+      background: #fff;
+      border: 2px solid #D7CCC8;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 20px;
+    }
+
+    .hint-warning-box {
+      text-align: center;
+      padding: 20px 10px;
+    }
+
+    .hint-warning-box p {
+      font-size: 1.15rem;
+      margin-bottom: 18px;
+      line-height: 1.8;
+    }
+
+    .hint-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.95rem;
+    }
+
+    .hint-table th,
+    .hint-table td {
+      border: 1.5px solid #BCAAA4;
+      padding: 10px;
+      text-align: left;
+    }
+
+    .hint-table th {
+      background-color: var(--header-orange);
+      text-align: center;
+    }
+
+    .modal-footer {
+      padding: 14px 20px;
+      background-color: #FAFAFA;
+      border-top: 1px solid #EEEEEE;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* トースト通知 */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background-color: #323232;
+      color: #FFFFFF;
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-weight: bold;
+      font-size: 1rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+      z-index: 2000;
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================
+       印刷用スタイル（A4横・提出用まとめシート）
+       ========================================= */
+    #print-sheet {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 8mm;
+      }
+
+      body {
+        background-color: #FFFFFF !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .app-header,
+      .main-container,
+      .modal-backdrop,
+      .toast {
+        display: none !important;
+      }
+
+      #print-sheet {
+        display: block !important;
+        width: 100%;
+      }
+
+      .print-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        border-bottom: 2px solid #333;
+        padding-bottom: 4px;
+        margin-bottom: 6px;
+      }
+
+      .print-title {
+        font-size: 15pt;
+        font-weight: bold;
+      }
+
+      .print-student {
+        font-size: 11pt;
+        font-weight: bold;
+      }
+
+      .print-table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+      }
+
+      .print-table th,
+      .print-table td {
+        border: 1.5px solid #444;
+        padding: 4px 6px;
+        vertical-align: top;
+        word-wrap: break-word;
+      }
+
+      .print-row-label {
+        width: 72px;
+        background-color: #EFEBE9 !important;
+        text-align: center;
+        vertical-align: middle !important;
+        font-weight: bold;
+        font-size: 9.5pt;
+      }
+
+      .print-media-head {
+        background-color: #FCE4B8 !important;
+        text-align: center;
+        font-weight: bold;
+        font-size: 10pt;
+      }
+
+      .print-means-cell {
+        background-color: #FFFDE7 !important;
+        text-align: center;
+        font-weight: bold;
+        font-size: 9.5pt;
+        color: #0D47A1;
+      }
+
+      .print-text-cell {
+        font-size: 9pt;
+        line-height: 1.38;
+        height: 36mm;
+        white-space: pre-wrap;
+      }
+
+      .print-text-cell.sm-height {
+        height: 28mm;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================
+       ヘッダー・操作バー
+       ========================================= -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="title-area">
+        <span class="unit-badge">小学5年 社会</span>
+        <h1 class="app-title">
+          メディアの<ruby>特<rt>とく</rt></ruby>ちょうを<ruby>調<rt>しら</rt></ruby>べよう
+        </h1>
+      </div>
+
+      <div class="header-controls">
+        <button type="button" id="btn-furigana" class="btn btn-furigana active" aria-pressed="true">
+          <span>あ</span> ふりがな：ON
+        </button>
+        <button type="button" id="btn-hint" class="btn btn-hint">
+          💡 <ruby>教科書<rt>きょうかしょ</rt></ruby>の<ruby>例<rt>れい</rt></ruby>
+        </button>
+        <button type="button" id="btn-save-image" class="btn btn-image">
+          🖼️ <ruby>画像<rt>がぞう</rt></ruby>でほぞん
+        </button>
+        <button type="button" id="btn-print" class="btn btn-print">
+          🖨️ <ruby>印刷<rt>いんさつ</rt></ruby> / PDF
+        </button>
+        <button type="button" id="btn-reset" class="btn btn-reset">
+          🗑️ ぜんぶ<ruby>消<rt>け</rt></ruby>す
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================
+       メイン学習エリア
+       ========================================= -->
+  <main class="main-container">
+    <!-- 児童情報 & 自動保存インジケーター -->
+    <section class="student-info-bar" aria-label="じどうじょうほう">
+      <div class="student-fields">
+        <div class="field-group">
+          <input type="text" id="student-grade" class="student-input input-sm" value="5" maxlength="2" aria-label="学年">
+          <span><ruby>年<rt>ねん</rt></ruby></span>
+        </div>
+        <div class="field-group">
+          <input type="text" id="student-class" class="student-input input-sm" placeholder="1" maxlength="3" aria-label="組">
+          <span><ruby>組<rt>くみ</rt></ruby></span>
+        </div>
+        <div class="field-group">
+          <input type="text" id="student-number" class="student-input input-sm" placeholder="1" maxlength="3" aria-label="番号">
+          <span><ruby>番<rt>ばん</rt></ruby></span>
+        </div>
+        <div class="field-group">
+          <span>なまえ：</span>
+          <input type="text" id="student-name" class="student-input input-name" placeholder="なまえをいれよう" maxlength="25" aria-label="なまえ">
+        </div>
+      </div>
+
+      <div class="save-status" id="save-indicator">
+        <span>✔</span> <span id="save-status-text"><ruby>自動<rt>じどう</rt></ruby>ほぞんずみ</span>
+      </div>
+    </section>
+
+    <!-- 表示モード切り替えタブ -->
+    <div class="mode-switcher" role="tablist">
+      <button type="button" id="tab-mode-single" class="mode-tab active" role="tab" aria-selected="true">
+        📝 1つずつ<ruby>入力<rt>にゅうりょく</rt></ruby>する（メディアタブ）
+      </button>
+      <button type="button" id="tab-mode-table" class="mode-tab" role="tab" aria-selected="false">
+        📊 いちらん<ruby>表<rt>ひょう</rt></ruby>でくらべる
+      </button>
+    </div>
+
+    <!-- モード1：1つずつ入力するビュー -->
+    <section id="view-single-mode">
+      <nav class="media-tabs-nav" id="media-tabs-nav" aria-label="メディアのせんたく">
+        <!-- JSで5つのメディアタブを生成 -->
+      </nav>
+
+      <div class="single-editor-card" id="single-editor-card">
+        <!-- JSで選択中のメディアの入力フォームを生成 -->
+      </div>
+    </section>
+
+    <!-- モード2：いちらん表でくらべるビュー -->
+    <section id="view-table-mode" class="hidden">
+      <div class="table-mode-wrapper">
+        <table class="comparison-table" id="comparison-table">
+          <!-- JSで5列の比較表を生成 -->
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================
+       印刷専用レイアウト（A4横）
+       ========================================= -->
+  <div id="print-sheet"></div>
+
+  <!-- =========================================
+       ヒントモーダル（教科書の例）
+       ========================================= -->
+  <div class="modal-backdrop" id="hint-modal" role="dialog" aria-modal="true" aria-labelledby="hint-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 class="modal-title" id="hint-modal-title">💡 <ruby>教科書<rt>きょうかしょ</rt></ruby>にのっている<ruby>例<rt>れい</rt></ruby></h2>
+        <button type="button" class="modal-close-btn" id="close-hint-btn" aria-label="とじる">×</button>
+      </div>
+      <div class="modal-body" id="hint-modal-body">
+        <!-- ステップ1：確認画面 / ステップ2：教科書の例テーブル -->
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-furigana" id="close-hint-footer-btn">とじる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================
+       リセット確認モーダル
+       ========================================= -->
+  <div class="modal-backdrop" id="reset-modal" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="modal-box" style="max-width: 480px;">
+      <div class="modal-header" style="background-color: #FFCDD2; border-color: #EF9A9A;">
+        <h2 class="modal-title" id="reset-modal-title" style="color: #B71C1C;">⚠️ ぜんぶ<ruby>消<rt>け</rt></ruby>しますか？</h2>
+        <button type="button" class="modal-close-btn" id="close-reset-btn" aria-label="とじる">×</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 1.1rem; line-height: 1.8;">
+          これまで<ruby>選<rt>えら</rt></ruby>んだ<ruby>伝達手段<rt>でんたつしゅだん</rt></ruby>や、<ruby>書<rt>か</rt></ruby>きこんだ<ruby>内容<rt>ないよう</rt></ruby>がすべて<ruby>消<rt>き</rt></ruby>えます。<br>
+          ほんとうにぜんぶ<ruby>消<rt>け</rt></ruby>してもよいですか？
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-furigana" id="cancel-reset-btn">やめる</button>
+        <button type="button" class="btn btn-reset" id="confirm-reset-btn">はい、ぜんぶ<ruby>消<rt>け</rt></ruby>す</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- トースト通知 -->
+  <div class="toast" id="toast-msg" role="status" aria-live="polite"></div>
+
+  <!-- =========================================
+       JavaScript ロジック
+       ========================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================
+      // マスターデータ定義（5つのメディア・伝達手段・教科書の例）
+      // =========================================
+      const MEDIA_LIST = [
+        {
+          id: 'newspaper',
+          plainName: '新聞',
+          subName: '',
+          rubyHtml: '<ruby>新聞<rt>しんぶん</rt></ruby>',
+          shortRubyHtml: '<ruby>新聞<rt>しんぶん</rt></ruby>',
+          hintMeans: '文字・写真・絵',
+          hintFeature: '文字を中心に情報を伝える。持ち運びができて、読み返すことができる。また、記事を切りぬき、保存できる。'
+        },
+        {
+          id: 'magazine',
+          plainName: 'ざっし',
+          subName: '',
+          rubyHtml: 'ざっし',
+          shortRubyHtml: 'ざっし',
+          hintMeans: '文字・写真・絵',
+          hintFeature: '文字や写真、絵などで情報を伝える。持ち運びができて、読み返すことができる。'
+        },
+        {
+          id: 'radio',
+          plainName: 'ラジオ',
+          subName: '',
+          rubyHtml: 'ラジオ',
+          shortRubyHtml: 'ラジオ',
+          hintMeans: '音声',
+          hintFeature: '音声だけで情報を発信している。災害がおこったときも、無線でどこでも受信して情報を収集できる。'
+        },
+        {
+          id: 'tv',
+          plainName: 'テレビ',
+          subName: '',
+          rubyHtml: 'テレビ',
+          shortRubyHtml: 'テレビ',
+          hintMeans: '映像・音声・文字',
+          hintFeature: '映像を使っているので、わかりやすい。'
+        },
+        {
+          id: 'internet',
+          plainName: 'インターネット',
+          subName: '（パソコン・スマートフォン）',
+          rubyHtml: 'インターネット<br><span style="font-size:0.78em;">（パソコン・スマートフォン）</span>',
+          shortRubyHtml: 'インターネット',
+          hintMeans: '映像・音声・文字・写真・絵',
+          hintFeature: '世界中の大量の情報を、いつでも、どこでも、すぐに見たり、発信したりすることができる。'
+        }
+      ];
+
+      const MEANS_OPTIONS = [
+        { id: 'text', plain: '文字', rubyHtml: '<ruby>文字<rt>もじ</rt></ruby>' },
+        { id: 'photo', plain: '写真', rubyHtml: '<ruby>写真<rt>しゃしん</rt></ruby>' },
+        { id: 'picture', plain: '絵', rubyHtml: '<ruby>絵<rt>え</rt></ruby>' },
+        { id: 'audio', plain: '音声', rubyHtml: '<ruby>音声<rt>おんせい</rt></ruby>' },
+        { id: 'video', plain: '映像', rubyHtml: '<ruby>映像<rt>えいぞう</rt></ruby>' }
+      ];
+
+      // 教科書風のかわいい自作SVGイラスト
+      function getMediaSvg(id, width = 64, height = 50) {
+        switch (id) {
+          case 'newspaper':
+            return `<svg width="${width}" height="${height}" viewBox="0 0 80 60" aria-hidden="true">
+              <polygon points="10,48 34,12 72,18 52,54" fill="#F5F5F5" stroke="#5D4037" stroke-width="2.5" stroke-linejoin="round"/>
+              <polygon points="36,16 66,21 63,29 33,24" fill="#90A4AE"/>
+              <rect x="30" y="29" width="14" height="12" transform="rotate(9 30 29)" fill="#B0BEC5"/>
+              <line x1="47" y1="32" x2="61" y2="34" stroke="#78909C" stroke-width="2"/>
+              <line x1="46" y1="37" x2="60" y2="39" stroke="#78909C" stroke-width="2"/>
+              <line x1="25" y1="43" x2="56" y2="48" stroke="#78909C" stroke-width="2"/>
+            </svg>`;
+          case 'magazine':
+            return `<svg width="${width}" height="${height}" viewBox="0 0 80 60" aria-hidden="true">
+              <rect x="10" y="14" width="24" height="34" rx="2" transform="rotate(-12 22 31)" fill="#FFCC80" stroke="#5D4037" stroke-width="2"/>
+              <rect x="28" y="12" width="24" height="34" rx="2" fill="#F48FB1" stroke="#5D4037" stroke-width="2"/>
+              <circle cx="40" cy="25" r="5" fill="#FFE0B2"/>
+              <rect x="44" y="14" width="24" height="34" rx="2" transform="rotate(12 56 31)" fill="#81D4FA" stroke="#5D4037" stroke-width="2"/>
+              <line x1="50" y1="22" x2="62" y2="25" stroke="#FFF" stroke-width="2.5"/>
+            </svg>`;
+          case 'radio':
+            return `<svg width="${width}" height="${height}" viewBox="0 0 80 60" aria-hidden="true">
+              <line x1="22" y1="20" x2="66" y2="8" stroke="#546E7A" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="67" cy="8" r="2.5" fill="#E67E22"/>
+              <rect x="14" y="20" width="52" height="32" rx="5" fill="#CFD8DC" stroke="#455A64" stroke-width="2.5"/>
+              <circle cx="28" cy="36" r="9" fill="#546E7A"/>
+              <circle cx="28" cy="36" r="4" fill="#90A4AE"/>
+              <rect x="43" y="26" width="17" height="9" rx="2" fill="#FFE082" stroke="#455A64" stroke-width="1.5"/>
+              <circle cx="47" cy="43" r="3" fill="#455A64"/>
+              <circle cx="56" cy="43" r="3" fill="#455A64"/>
+            </svg>`;
+          case 'tv':
+            return `<svg width="${width}" height="${height}" viewBox="0 0 80 60" aria-hidden="true">
+              <rect x="12" y="10" width="56" height="36" rx="4" fill="#37474F" stroke="#263238" stroke-width="2.5"/>
+              <rect x="16" y="14" width="48" height="28" rx="2" fill="#81D4FA"/>
+              <polygon points="16,14 38,14 22,42 16,42" fill="#B3E5FC" opacity="0.7"/>
+              <path d="M32,46 L26,53 L54,53 L48,46 Z" fill="#546E7A" stroke="#263238" stroke-width="2"/>
+            </svg>`;
+          case 'internet':
+            return `<svg width="${width}" height="${height}" viewBox="0 0 80 60" aria-hidden="true">
+              <circle cx="20" cy="24" r="12" fill="#4FC3F7" stroke="#0277BD" stroke-width="2"/>
+              <ellipse cx="20" cy="24" rx="5" ry="12" fill="none" stroke="#E1F5FE" stroke-width="1.5"/>
+              <line x1="8" y1="24" x2="32" y2="24" stroke="#E1F5FE" stroke-width="1.5"/>
+              <rect x="26" y="18" width="40" height="26" rx="3" fill="#455A64" stroke="#263238" stroke-width="2"/>
+              <rect x="30" y="21" width="32" height="19" fill="#E3F2FD"/>
+              <polygon points="22,44 70,44 74,51 18,51" fill="#90A4AE" stroke="#263238" stroke-width="2" stroke-linejoin="round"/>
+            </svg>`;
+          default:
+            return '';
+        }
+      }
+
+      // =========================================
+      // アプリ状態（State）と LocalStorage 管理
+      // =========================================
+      const STORAGE_KEY = 'grade5_social_media_worksheet_v1';
+
+      function createInitialState() {
+        const mediaData = {};
+        MEDIA_LIST.forEach(m => {
+          mediaData[m.id] = {
+            means: [], // ['text', 'photo', ...]
+            feature: '',
+            targetPerson: '',
+            reason: ''
+          };
+        });
+
+        return {
+          furigana: true,
+          mode: 'single', // 'single' | 'table'
+          activeMediaId: 'newspaper',
+          student: {
+            grade: '5',
+            classNum: '',
+            number: '',
+            name: ''
+          },
+          mediaData
+        };
+      }
+
+      let state = loadState();
+
+      function loadState() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            const base = createInitialState();
+            return {
+              ...base,
+              ...parsed,
+              student: { ...base.student, ...(parsed.student || {}) },
+              mediaData: { ...base.mediaData, ...(parsed.mediaData || {}) }
+            };
+          }
+        } catch (e) {
+          console.warn('保存データの読み込みに失敗しました:', e);
+        }
+        return createInitialState();
+      }
+
+      let saveTimer = null;
+      function saveState() {
+        const indicatorText = document.getElementById('save-status-text');
+        if (indicatorText) {
+          indicatorText.innerHTML = '<ruby>ほぞん中<rt>ちゅう</rt></ruby>...';
+        }
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            if (indicatorText) {
+              indicatorText.innerHTML = '<ruby>自動<rt>じどう</rt></ruby>ほぞんずみ';
+            }
+          } catch (e) {
+            console.error('保存に失敗しました:', e);
+          }
+        }, 250);
+      }
+
+      // 選択された伝達手段を「文字・写真・絵」の形式で返す
+      function formatSelectedMeans(meansIds, useRuby = false) {
+        if (!meansIds || meansIds.length === 0) return '';
+        const ordered = MEANS_OPTIONS.filter(opt => meansIds.includes(opt.id));
+        return ordered.map(opt => (useRuby ? opt.rubyHtml : opt.plain)).join('・');
+      }
+
+      // メディアごとの入力進捗判定
+      function getMediaProgress(mediaId) {
+        const d = state.mediaData[mediaId];
+        const hasMeans = d.means && d.means.length > 0;
+        const hasFeature = d.feature.trim().length > 0;
+        const hasPerson = d.targetPerson.trim().length > 0;
+        const hasReason = d.reason.trim().length > 0;
+        const count = [hasMeans, hasFeature, hasPerson, hasReason].filter(Boolean).length;
+
+        if (count === 0) return { status: 'empty', label: 'まだ' };
+        if (count === 4) return { status: 'done', label: 'かんりょう！' };
+        return { status: 'partial', label: `入力中(${count}/4)` };
+      }
+
+      // トーストメッセージ表示
+      function showToast(message) {
+        const toast = document.getElementById('toast-msg');
+        toast.textContent = message;
+        toast.classList.add('show');
+        setTimeout(() => {
+          toast.classList.remove('show');
+        }, 2800);
+      }
+
+      // =========================================
+      // UI レンダリング関数群
+      // =========================================
+      function applyFuriganaState() {
+        const btn = document.getElementById('btn-furigana');
+        if (state.furigana) {
+          document.body.classList.remove('hide-furigana');
+          btn.classList.add('active');
+          btn.setAttribute('aria-pressed', 'true');
+          btn.innerHTML = '<span>あ</span> ふりがな：ON';
+        } else {
+          document.body.classList.add('hide-furigana');
+          btn.classList.remove('active');
+          btn.setAttribute('aria-pressed', 'false');
+          btn.innerHTML = '<span>あ</span> ふりがな：OFF';
+        }
+      }
+
+      function syncStudentInputs() {
+        document.getElementById('student-grade').value = state.student.grade || '';
+        document.getElementById('student-class').value = state.student.classNum || '';
+        document.getElementById('student-number').value = state.student.number || '';
+        document.getElementById('student-name').value = state.student.name || '';
+      }
+
+      function switchMode(newMode) {
+        state.mode = newMode;
+        saveState();
+
+        const tabSingle = document.getElementById('tab-mode-single');
+        const tabTable = document.getElementById('tab-mode-table');
+        const viewSingle = document.getElementById('view-single-mode');
+        const viewTable = document.getElementById('view-table-mode');
+
+        if (newMode === 'single') {
+          tabSingle.classList.add('active');
+          tabSingle.setAttribute('aria-selected', 'true');
+          tabTable.classList.remove('active');
+          tabTable.setAttribute('aria-selected', 'false');
+          viewSingle.classList.remove('hidden');
+          viewTable.classList.add('hidden');
+          renderSingleMode();
+        } else {
+          tabTable.classList.add('active');
+          tabTable.setAttribute('aria-selected', 'true');
+          tabSingle.classList.remove('active');
+          tabSingle.setAttribute('aria-selected', 'false');
+          viewTable.classList.remove('hidden');
+          viewSingle.classList.add('hidden');
+          renderTableMode();
+        }
+      }
+
+      // モード1：メディア選択タブと単一入力カードの描画
+      function renderSingleMode() {
+        const nav = document.getElementById('media-tabs-nav');
+        nav.innerHTML = MEDIA_LIST.map(m => {
+          const isActive = m.id === state.activeMediaId;
+          const prog = getMediaProgress(m.id);
+          return `
+            <button type="button" class="media-select-btn ${isActive ? 'active' : ''}" data-media-id="${m.id}">
+              <span class="status-badge badge-${prog.status}">${prog.label}</span>
+              <div class="media-tab-icon">${getMediaSvg(m.id, 48, 38)}</div>
+              <div class="media-tab-label">${m.shortRubyHtml}</div>
+            </button>
+          `;
+        }).join('');
+
+        // タブクリックイベント
+        nav.querySelectorAll('.media-select-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.activeMediaId = btn.dataset.mediaId;
+            saveState();
+            renderSingleMode();
+          });
+        });
+
+        // 選択中メディアのカード描画
+        const currentIndex = MEDIA_LIST.findIndex(m => m.id === state.activeMediaId);
+        const media = MEDIA_LIST[currentIndex];
+        const data = state.mediaData[media.id];
+        const selectedTextRuby = formatSelectedMeans(data.means, true);
+
+        const card = document.getElementById('single-editor-card');
+        card.innerHTML = `
+          <div class="single-card-header">
+            <div class="single-media-identity">
+              <div class="single-illustration-box">
+                ${getMediaSvg(media.id, 84, 64)}
+              </div>
+              <div>
+                <h2 class="single-media-title">${media.rubyHtml}</h2>
+                <p class="single-media-sub">このメディアの<ruby>伝<rt>つた</rt></ruby>え<ruby>方<rt>かた</rt></ruby>や<ruby>特<rt>とく</rt></ruby>ちょうをまとめよう</p>
+              </div>
+            </div>
+            <div class="nav-arrows">
+              <button type="button" class="btn-nav" id="prev-media-btn" ${currentIndex === 0 ? 'disabled' : ''}>◀ まえへ</button>
+              <button type="button" class="btn-nav" id="next-media-btn" ${currentIndex === MEDIA_LIST.length - 1 ? 'disabled' : ''}>つぎへ ▶</button>
+            </div>
+          </div>
+
+          <div class="single-card-body">
+            <!-- 1. 伝達手段（複数選択タブ） -->
+            <div class="input-section">
+              <div class="section-header">
+                <div class="section-title">
+                  <span class="step-num">1</span>
+                  <span><ruby>伝達手段<rt>でんたつしゅだん</rt></ruby>をえらぼう</span>
+                </div>
+                <span class="section-guide">あてはまるものを<strong><ruby>何個<rt>なんこ</rt></ruby>でも</strong>タップしてえらべます</span>
+              </div>
+
+              <div class="means-selector-grid" id="single-means-grid">
+                ${MEANS_OPTIONS.map(opt => {
+                  const isSelected = data.means.includes(opt.id);
+                  return `
+                    <button type="button" class="means-toggle-btn ${isSelected ? 'selected' : ''}" data-means-id="${opt.id}" aria-pressed="${isSelected}">
+                      <span class="check-circle">${isSelected ? '✔' : ''}</span>
+                      <span>${opt.rubyHtml}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <div class="selected-summary-bar">
+                <span>えらんだ<ruby>伝達手段<rt>でんたつしゅだん</rt></ruby>：</span>
+                <span id="single-means-summary" class="selected-summary-text ${selectedTextRuby ? '' : 'empty'}">
+                  ${selectedTextRuby || '（上のボタンからえらんでね）'}
+                </span>
+              </div>
+            </div>
+
+            <!-- 2. メディアの特ちょう -->
+            <div class="input-section">
+              <div class="section-header">
+                <div class="section-title">
+                  <span class="step-num">2</span>
+                  <span>メディアの<ruby>特<rt>とく</rt></ruby>ちょう</span>
+                </div>
+                <span class="section-guide"><ruby>情報<rt>じょうほう</rt></ruby>の<ruby>伝<rt>つた</rt></ruby>わり<ruby>方<rt>かた</rt></ruby>や、よいところを<ruby>自分<rt>じぶん</rt></ruby>の<ruby>言葉<rt>ことば</rt></ruby>で<ruby>書<rt>か</rt></ruby>こう</span>
+              </div>
+              <textarea id="input-feature" class="worksheet-textarea" placeholder="例：文字や写真でくわしく伝えることができる。いつでも読み返すことができる。">${escapeHtml(data.feature)}</textarea>
+            </div>
+
+            <!-- 3 & 4. どのような人が使うとよいか / それはなぜか -->
+            <div class="two-col-questions">
+              <div class="input-section" style="background-color: #F4F9FD; border-color: #BBDEFB;">
+                <div class="section-header">
+                  <div class="section-title">
+                    <span class="step-num" style="background-color: var(--accent-blue);">3</span>
+                    <span>どのような<ruby>人<rt>ひと</rt></ruby>が<ruby>使<rt>つか</rt></ruby>うとよいか</span>
+                  </div>
+                  <span class="section-guide">どんな<ruby>人<rt>ひと</rt></ruby>におすすめかな？</span>
+                </div>
+                <textarea id="input-person" class="worksheet-textarea" placeholder="例：朝のいそがしい時間にニュースを知りたい人、記事を切りぬいて保存したい人">${escapeHtml(data.targetPerson)}</textarea>
+              </div>
+
+              <div class="input-section" style="background-color: #F5FBF6; border-color: #C8E6C9;">
+                <div class="section-header">
+                  <div class="section-title">
+                    <span class="step-num" style="background-color: var(--accent-green);">4</span>
+                    <span>それはなぜか（<ruby>理由<rt>りゆう</rt></ruby>）</span>
+                  </div>
+                  <span class="section-guide">なぜその<ruby>人<rt>ひと</rt></ruby>に<ruby>合<rt>あ</rt></ruby>うと<ruby>思<rt>おも</rt></ruby>ったのか<ruby>理由<rt>りゆう</rt></ruby>を<ruby>書<rt>か</rt></ruby>こう</span>
+                </div>
+                <textarea id="input-reason" class="worksheet-textarea" placeholder="例：自分のペースでじっくり読むことができ、大切なところを手元に残せるから。">${escapeHtml(data.reason)}</textarea>
+              </div>
+            </div>
+          </div>
+        `;
+
+        // 前へ・次へボタン
+        document.getElementById('prev-media-btn').addEventListener('click', () => {
+          if (currentIndex > 0) {
+            state.activeMediaId = MEDIA_LIST[currentIndex - 1].id;
+            saveState();
+            renderSingleMode();
+          }
+        });
+        document.getElementById('next-media-btn').addEventListener('click', () => {
+          if (currentIndex < MEDIA_LIST.length - 1) {
+            state.activeMediaId = MEDIA_LIST[currentIndex + 1].id;
+            saveState();
+            renderSingleMode();
+          }
+        });
+
+        // 伝達手段トグルイベント
+        card.querySelectorAll('.means-toggle-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const meansId = btn.dataset.meansId;
+            toggleMeans(media.id, meansId);
+            renderSingleMode();
+          });
+        });
+
+        // テキストエリア入力イベント
+        const featureEl = document.getElementById('input-feature');
+        const personEl = document.getElementById('input-person');
+        const reasonEl = document.getElementById('input-reason');
+
+        featureEl.addEventListener('input', e => {
+          state.mediaData[media.id].feature = e.target.value;
+          saveState();
+          updateTabBadges();
+        });
+        personEl.addEventListener('input', e => {
+          state.mediaData[media.id].targetPerson = e.target.value;
+          saveState();
+          updateTabBadges();
+        });
+        reasonEl.addEventListener('input', e => {
+          state.mediaData[media.id].reason = e.target.value;
+          saveState();
+          updateTabBadges();
+        });
+      }
+
+      // タブの進捗バッジだけ軽量更新
+      function updateTabBadges() {
+        document.querySelectorAll('.media-select-btn').forEach(btn => {
+          const id = btn.dataset.mediaId;
+          const prog = getMediaProgress(id);
+          const badge = btn.querySelector('.status-badge');
+          if (badge) {
+            badge.className = `status-badge badge-${prog.status}`;
+            badge.textContent = prog.label;
+          }
+        });
+      }
+
+      // モード2：いちらん表でくらべるモードの描画
+      function renderTableMode() {
+        const table = document.getElementById('comparison-table');
+
+        // 1行目：メディアの種類
+        let headerRow = `<tr>
+          <th class="row-header-cell">メディアの<br><ruby>種類<rt>しゅるい</rt></ruby></th>
+          ${MEDIA_LIST.map(m => `
+            <th class="media-col-header">
+              <div class="media-col-title">${m.rubyHtml}</div>
+              <div class="media-col-svg">${getMediaSvg(m.id, 68, 52)}</div>
+            </th>
+          `).join('')}
+        </tr>`;
+
+        // 2行目：伝達手段（複数選択ミニボタン付き）
+        let meansRow = `<tr>
+          <td class="row-header-cell"><ruby>伝達手段<rt>でんたつしゅだん</rt></ruby><br><span style="font-size:0.78rem; font-weight:normal;">（いくつでも）</span></td>
+          ${MEDIA_LIST.map(m => {
+            const d = state.mediaData[m.id];
+            const summary = formatSelectedMeans(d.means, true);
+            return `
+              <td class="table-means-cell">
+                <div class="table-means-chips">
+                  ${MEANS_OPTIONS.map(opt => {
+                    const sel = d.means.includes(opt.id);
+                    return `<button type="button" class="mini-chip-btn ${sel ? 'selected' : ''}" data-media-id="${m.id}" data-means-id="${opt.id}">${opt.plain}</button>`;
+                  }).join('')}
+                </div>
+                <div class="table-means-result">${summary || '未選択'}</div>
+              </td>
+            `;
+          }).join('')}
+        </tr>`;
+
+        // 3行目：メディアの特ちょう
+        let featureRow = `<tr>
+          <td class="row-header-cell">メディアの<br><ruby>特<rt>とく</rt></ruby>ちょう</td>
+          ${MEDIA_LIST.map(m => `
+            <td class="table-textarea-cell">
+              <textarea class="table-textarea" data-media-id="${m.id}" data-field="feature" placeholder="特ちょうを書こう">${escapeHtml(state.mediaData[m.id].feature)}</textarea>
+            </td>
+          `).join('')}
+        </tr>`;
+
+        // 4行目：どのような人が使うとよいか
+        let personRow = `<tr>
+          <td class="row-header-cell">どのような<ruby>人<rt>ひと</rt></ruby>が<br><ruby>使<rt>つか</rt></ruby>うとよいか</td>
+          ${MEDIA_LIST.map(m => `
+            <td class="table-textarea-cell person-cell">
+              <textarea class="table-textarea" data-media-id="${m.id}" data-field="targetPerson" placeholder="どんな人におすすめ？">${escapeHtml(state.mediaData[m.id].targetPerson)}</textarea>
+            </td>
+          `).join('')}
+        </tr>`;
+
+        // 5行目：それはなぜか（理由）
+        let reasonRow = `<tr>
+          <td class="row-header-cell">それはなぜか<br>（<ruby>理由<rt>りゆう</rt></ruby>）</td>
+          ${MEDIA_LIST.map(m => `
+            <td class="table-textarea-cell reason-cell">
+              <textarea class="table-textarea" data-media-id="${m.id}" data-field="reason" placeholder="なぜその人に合う？">${escapeHtml(state.mediaData[m.id].reason)}</textarea>
+            </td>
+          `).join('')}
+        </tr>`;
+
+        table.innerHTML = `<thead>${headerRow}</thead><tbody>${meansRow}${featureRow}${personRow}${reasonRow}</tbody>`;
+
+        // ミニチップイベント
+        table.querySelectorAll('.mini-chip-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            toggleMeans(btn.dataset.mediaId, btn.dataset.meansId);
+            renderTableMode();
+          });
+        });
+
+        // テキストエリアイベント
+        table.querySelectorAll('.table-textarea').forEach(ta => {
+          ta.addEventListener('input', e => {
+            const { mediaId, field } = e.target.dataset;
+            state.mediaData[mediaId][field] = e.target.value;
+            saveState();
+          });
+        });
+      }
+
+      function toggleMeans(mediaId, meansId) {
+        const list = state.mediaData[mediaId].means;
+        const idx = list.indexOf(meansId);
+        if (idx >= 0) {
+          list.splice(idx, 1);
+        } else {
+          list.push(meansId);
+        }
+        saveState();
+      }
+
+      function escapeHtml(str) {
+        if (!str) return '';
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // =========================================
+      // ヒントモーダル（教科書の例）
+      // =========================================
+      const hintModal = document.getElementById('hint-modal');
+      const hintModalBody = document.getElementById('hint-modal-body');
+
+      function openHintModal() {
+        hintModalBody.innerHTML = `
+          <div class="hint-warning-box">
+            <p>
+              <strong>まずは<ruby>自分<rt>じぶん</rt></ruby>の<ruby>力<rt>ちから</rt></ruby>で<ruby>考<rt>かんが</rt></ruby>えてみましたか？</strong><br>
+              <ruby>教科書<rt>きょうかしょ</rt></ruby>の<ruby>例<rt>れい</rt></ruby>を<ruby>見<rt>み</rt></ruby>るまえに、<ruby>自分<rt>じぶん</rt></ruby>なりに<ruby>書<rt>か</rt></ruby>きこんでから<ruby>確<rt>たし</rt></ruby>かめよう！
+            </p>
+            <button type="button" class="btn btn-hint" id="reveal-hint-btn" style="font-size: 1.05rem; padding: 12px 24px;">
+              👀 <ruby>教科書<rt>きょうかしょ</rt></ruby>の<ruby>例<rt>れい</rt></ruby>を<ruby>見<rt>み</rt></ruby>る
+            </button>
+          </div>
+        `;
+        hintModal.classList.add('open');
+
+        document.getElementById('reveal-hint-btn').addEventListener('click', () => {
+          hintModalBody.innerHTML = `
+            <p style="margin-bottom: 10px; font-weight: bold; color: #5D4037;">
+              ※ <ruby>教科書<rt>きょうかしょ</rt></ruby>にのっている<ruby>例<rt>れい</rt></ruby>です。まるうつしではなく、<ruby>自分<rt>じぶん</rt></ruby>の<ruby>言葉<rt>ことば</rt></ruby>でもまとめてみよう！
+            </p>
+            <table class="hint-table">
+              <thead>
+                <tr>
+                  <th style="width: 18%;">メディア</th>
+                  <th style="width: 24%;"><ruby>伝達手段<rt>でんたつしゅだん</rt></ruby></th>
+                  <th>メディアの<ruby>特<rt>とく</rt></ruby>ちょう</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${MEDIA_LIST.map(m => `
+                  <tr>
+                    <td style="font-weight: bold; text-align: center;">${m.plainName}</td>
+                    <td style="font-weight: bold; color: var(--accent-blue); text-align: center;">${m.hintMeans}</td>
+                    <td>${m.hintFeature}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          `;
+        });
+      }
+
+      function closeHintModal() {
+        hintModal.classList.remove('open');
+      }
+
+      // =========================================
+      // 印刷用シート構築 & window.print()
+      // =========================================
+      function handlePrint() {
+        const printSheet = document.getElementById('print-sheet');
+        const st = state.student;
+        const studentStr = `${st.grade || '5'}年 ${st.classNum || '　'}組 ${st.number || '　'}番　なまえ：${escapeHtml(st.name) || '　　　　　　'}`;
+
+        printSheet.innerHTML = `
+          <div class="print-header">
+            <div class="print-title">小学5年 社会科「情報をつくり、伝える」｜メディアの特ちょうまとめシート</div>
+            <div class="print-student">${studentStr}</div>
+          </div>
+          <table class="print-table">
+            <thead>
+              <tr>
+                <th class="print-row-label">メディアの<br>種類</th>
+                ${MEDIA_LIST.map(m => `
+                  <th class="print-media-head">
+                    <div>${m.plainName}${m.subName ? '<br><span style="font-size:7.5pt;font-weight:normal;">' + m.subName + '</span>' : ''}</div>
+                    <div style="margin-top:2px;">${getMediaSvg(m.id, 46, 34)}</div>
+                  </th>
+                `).join('')}
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="print-row-label">伝達手段</td>
+                ${MEDIA_LIST.map(m => {
+                  const meansStr = formatSelectedMeans(state.mediaData[m.id].means, false);
+                  return `<td class="print-means-cell">${meansStr || '（未選択）'}</td>`;
+                }).join('')}
+              </tr>
+              <tr>
+                <td class="print-row-label">メディアの<br>特ちょう</td>
+                ${MEDIA_LIST.map(m => `<td class="print-text-cell">${escapeHtml(state.mediaData[m.id].feature)}</td>`).join('')}
+              </tr>
+              <tr>
+                <td class="print-row-label">どのような<br>人が使うと<br>よいか</td>
+                ${MEDIA_LIST.map(m => `<td class="print-text-cell sm-height">${escapeHtml(state.mediaData[m.id].targetPerson)}</td>`).join('')}
+              </tr>
+              <tr>
+                <td class="print-row-label">それは<br>なぜか<br>（理由）</td>
+                ${MEDIA_LIST.map(m => `<td class="print-text-cell sm-height">${escapeHtml(state.mediaData[m.id].reason)}</td>`).join('')}
+              </tr>
+            </tbody>
+          </table>
+        `;
+
+        window.print();
+      }
+
+      // =========================================
+      // HTML5 Canvas を使った1枚のPNG画像出力（提出用）
+      // =========================================
+      function wrapJapaneseText(ctx, text, maxWidth) {
+        if (!text) return [];
+        const paragraphs = text.split(/\r?\n/);
+        const lines = [];
+
+        paragraphs.forEach(para => {
+          if (para === '') {
+            lines.push('');
+            return;
+          }
+          let currentLine = '';
+          for (let i = 0; i < para.length; i++) {
+            const ch = para[i];
+            const testLine = currentLine + ch;
+            if (ctx.measureText(testLine).width > maxWidth && currentLine.length > 0) {
+              lines.push(currentLine);
+              currentLine = ch;
+            } else {
+              currentLine = testLine;
+            }
+          }
+          if (currentLine) {
+            lines.push(currentLine);
+          }
+        });
+        return lines;
+      }
+
+      // Canvas上に各メディアのイラストを直接描画
+      function drawMediaIllustrationOnCanvas(ctx, id, cx, cy) {
+        ctx.save();
+        ctx.translate(cx - 35, cy - 24);
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+
+        if (id === 'newspaper') {
+          ctx.fillStyle = '#F5F5F5';
+          ctx.strokeStyle = '#5D4037';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(8, 40);
+          ctx.lineTo(28, 8);
+          ctx.lineTo(62, 14);
+          ctx.lineTo(45, 46);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#90A4AE';
+          ctx.fillRect(30, 14, 24, 6);
+          ctx.fillStyle = '#B0BEC5';
+          ctx.fillRect(24, 24, 14, 12);
+          ctx.strokeStyle = '#78909C';
+          ctx.beginPath();
+          ctx.moveTo(42, 26); ctx.lineTo(54, 28);
+          ctx.moveTo(40, 32); ctx.lineTo(52, 34);
+          ctx.stroke();
+        } else if (id === 'magazine') {
+          ctx.fillStyle = '#FFCC80';
+          ctx.strokeStyle = '#5D4037';
+          ctx.lineWidth = 2;
+          ctx.fillRect(10, 12, 18, 28);
+          ctx.strokeRect(10, 12, 18, 28);
+
+          ctx.fillStyle = '#F48FB1';
+          ctx.fillRect(26, 10, 18, 28);
+          ctx.strokeRect(26, 10, 18, 28);
+
+          ctx.fillStyle = '#81D4FA';
+          ctx.fillRect(42, 12, 18, 28);
+          ctx.strokeRect(42, 12, 18, 28);
+        } else if (id === 'radio') {
+          ctx.strokeStyle = '#546E7A';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(18, 16);
+          ctx.lineTo(56, 6);
+          ctx.stroke();
+
+          ctx.fillStyle = '#CFD8DC';
+          ctx.strokeStyle = '#455A64';
+          ctx.fillRect(12, 16, 46, 28);
+          ctx.strokeRect(12, 16, 46, 28);
+
+          ctx.fillStyle = '#546E7A';
+          ctx.beginPath();
+          ctx.arc(24, 30, 7, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#FFE082';
+          ctx.fillRect(37, 21, 15, 8);
+          ctx.strokeRect(37, 21, 15, 8);
+        } else if (id === 'tv') {
+          ctx.fillStyle = '#37474F';
+          ctx.strokeStyle = '#263238';
+          ctx.lineWidth = 2;
+          ctx.fillRect(10, 8, 50, 31);
+          ctx.strokeRect(10, 8, 50, 31);
+
+          ctx.fillStyle = '#81D4FA';
+          ctx.fillRect(14, 11, 42, 24);
+
+          ctx.fillStyle = '#546E7A';
+          ctx.beginPath();
+          ctx.moveTo(28, 39);
+          ctx.lineTo(22, 46);
+          ctx.lineTo(48, 46);
+          ctx.lineTo(42, 39);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        } else if (id === 'internet') {
+          ctx.fillStyle = '#4FC3F7';
+          ctx.strokeStyle = '#0277BD';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(18, 20, 10, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#455A64';
+          ctx.strokeStyle = '#263238';
+          ctx.fillRect(23, 14, 36, 23);
+          ctx.strokeRect(23, 14, 36, 23);
+
+          ctx.fillStyle = '#E3F2FD';
+          ctx.fillRect(26, 17, 30, 17);
+
+          ctx.fillStyle = '#90A4AE';
+          ctx.beginPath();
+          ctx.moveTo(19, 37);
+          ctx.lineTo(63, 37);
+          ctx.lineTo(66, 44);
+          ctx.lineTo(16, 44);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function exportAsPngImage() {
+        const canvas = document.createElement('canvas');
+        const width = 1600;
+        const margin = 36;
+        const labelColW = 140;
+        const mediaColW = (width - margin * 2 - labelColW) / 5;
+        const cellPad = 12;
+        const lineHeight = 23;
+
+        const ctx = canvas.getContext('2d');
+        const fontFamily = '"UD Digi Kyokasho N-R", "Hiragino Maru Gothic ProN", "Yu Gothic", "Meiryo", sans-serif';
+
+        // テキスト行数から各行の高さを事前計算（長い文章でも見切れないように動的調整）
+        ctx.font = `16px ${fontFamily}`;
+        const textMaxW = mediaColW - cellPad * 2;
+
+        const featureLinesArr = MEDIA_LIST.map(m => wrapJapaneseText(ctx, state.mediaData[m.id].feature, textMaxW));
+        const personLinesArr = MEDIA_LIST.map(m => wrapJapaneseText(ctx, state.mediaData[m.id].targetPerson, textMaxW));
+        const reasonLinesArr = MEDIA_LIST.map(m => wrapJapaneseText(ctx, state.mediaData[m.id].reason, textMaxW));
+
+        const maxFeatureLines = Math.max(6, ...featureLinesArr.map(a => a.length));
+        const maxPersonLines = Math.max(5, ...personLinesArr.map(a => a.length));
+        const maxReasonLines = Math.max(5, ...reasonLinesArr.map(a => a.length));
+
+        const headerAreaH = 74;
+        const row1H = 112; // メディアの種類＋イラスト
+        const row2H = 54;  // 伝達手段
+        const row3H = maxFeatureLines * lineHeight + cellPad * 2 + 8;
+        const row4H = maxPersonLines * lineHeight + cellPad * 2 + 8;
+        const row5H = maxReasonLines * lineHeight + cellPad * 2 + 8;
+
+        const totalHeight = margin * 2 + headerAreaH + row1H + row2H + row3H + row4H + row5H;
+        canvas.width = width;
+        canvas.height = totalHeight;
+
+        // 背景塗りつぶし
+        ctx.fillStyle = '#FFFDF7';
+        ctx.fillRect(0, 0, width, totalHeight);
+
+        // タイトル・児童情報ヘッダー
+        let y = margin;
+        ctx.fillStyle = '#3E2723';
+        ctx.font = `bold 28px ${fontFamily}`;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('小学5年 社会科「情報をつくり、伝える」｜メディアの特ちょうまとめシート', margin, y + 26);
+
+        const st = state.student;
+        const studentText = `${st.grade || '5'}年 ${st.classNum || '　'}組 ${st.number || '　'}番　なまえ：${st.name || '　　　　　'}`;
+        ctx.font = `bold 21px ${fontFamily}`;
+        ctx.textAlign = 'right';
+        ctx.fillText(studentText, width - margin, y + 26);
+
+        ctx.strokeStyle = '#E67E22';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(margin, y + 54);
+        ctx.lineTo(width - margin, y + 54);
+        ctx.stroke();
+
+        y += headerAreaH;
+
+        // セル描画ヘルパー
+        function drawCell(x, cellY, w, h, bgColor) {
+          ctx.fillStyle = bgColor;
+          ctx.fillRect(x, cellY, w, h);
+          ctx.strokeStyle = '#8D6E63';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(x, cellY, w, h);
+        }
+
+        function drawRowLabel(cellY, h, lines) {
+          drawCell(margin, cellY, labelColW, h, '#EFEBE9');
+          ctx.fillStyle = '#3E2723';
+          ctx.font = `bold 18px ${fontFamily}`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          const startY = cellY + h / 2 - ((lines.length - 1) * 24) / 2;
+          lines.forEach((line, idx) => {
+            ctx.fillText(line, margin + labelColW / 2, startY + idx * 24);
+          });
+        }
+
+        // --- 1行目：メディアの種類 ---
+        drawRowLabel(y, row1H, ['メディアの', '種類']);
+        MEDIA_LIST.forEach((m, i) => {
+          const x = margin + labelColW + i * mediaColW;
+          drawCell(x, y, mediaColW, row1H, '#FCE4B8');
+
+          ctx.fillStyle = '#3E2723';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          if (m.subName) {
+            ctx.font = `bold 19px ${fontFamily}`;
+            ctx.fillText(m.plainName, x + mediaColW / 2, y + 20);
+            ctx.font = `14px ${fontFamily}`;
+            ctx.fillText(m.subName, x + mediaColW / 2, y + 40);
+            drawMediaIllustrationOnCanvas(ctx, m.id, x + mediaColW / 2, y + 78);
+          } else {
+            ctx.font = `bold 21px ${fontFamily}`;
+            ctx.fillText(m.plainName, x + mediaColW / 2, y + 25);
+            drawMediaIllustrationOnCanvas(ctx, m.id, x + mediaColW / 2, y + 74);
+          }
+        });
+        y += row1H;
+
+        // --- 2行目：伝達手段 ---
+        drawRowLabel(y, row2H, ['伝達手段']);
+        MEDIA_LIST.forEach((m, i) => {
+          const x = margin + labelColW + i * mediaColW;
+          drawCell(x, y, mediaColW, row2H, '#FFFDE7');
+          const meansStr = formatSelectedMeans(state.mediaData[m.id].means, false) || '（未選択）';
+          ctx.fillStyle = meansStr === '（未選択）' ? '#9E9E9E' : '#1565C0';
+          ctx.font = `bold 17px ${fontFamily}`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(meansStr, x + mediaColW / 2, y + row2H / 2);
+        });
+        y += row2H;
+
+        // 複数行テキスト描画ヘルパー
+        function drawTextRow(rowY, rowH, labelLines, linesArray, bgColor) {
+          drawRowLabel(rowY, rowH, labelLines);
+          MEDIA_LIST.forEach((m, i) => {
+            const x = margin + labelColW + i * mediaColW;
+            drawCell(x, rowY, mediaColW, rowH, bgColor);
+
+            const lines = linesArray[i];
+            ctx.fillStyle = '#2D2A26';
+            ctx.font = `16px ${fontFamily}`;
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'top';
+            lines.forEach((line, lineIdx) => {
+              ctx.fillText(line, x + cellPad, rowY + cellPad + lineIdx * lineHeight);
+            });
+          });
+        }
+
+        // --- 3行目：メディアの特ちょう ---
+        drawTextRow(y, row3H, ['メディアの', '特ちょう'], featureLinesArr, '#FFFFFF');
+        y += row3H;
+
+        // --- 4行目：どのような人が使うとよいか ---
+        drawTextRow(y, row4H, ['どのような', '人が使うと', 'よいか'], personLinesArr, '#F7FBFF');
+        y += row4H;
+
+        // --- 5行目：それはなぜか（理由） ---
+        drawTextRow(y, row5H, ['それは', 'なぜか', '（理由）'], reasonLinesArr, '#F7FCF8');
+
+        // ダウンロード実行
+        try {
+          const dataUrl = canvas.toDataURL('image/png');
+          const link = document.createElement('a');
+          const safeName = (state.student.name || 'ワークシート').replace(/[\\/:*?"<>|]/g, '_');
+          link.download = `メディアの特ちょう_${safeName}.png`;
+          link.href = dataUrl;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          showToast('画像（PNG）をほぞんしました！ロイロノートなどで提出できます。');
+        } catch (err) {
+          console.error(err);
+          showToast('画像のほぞんに失敗しました。印刷ボタンもお試しください。');
+        }
+      }
+
+      // =========================================
+      // イベントリスナー初期化
+      // =========================================
+      function initEvents() {
+        // ふりがな切り替え
+        document.getElementById('btn-furigana').addEventListener('click', () => {
+          state.furigana = !state.furigana;
+          saveState();
+          applyFuriganaState();
+        });
+
+        // 児童情報入力
+        document.getElementById('student-grade').addEventListener('input', e => {
+          state.student.grade = e.target.value;
+          saveState();
+        });
+        document.getElementById('student-class').addEventListener('input', e => {
+          state.student.classNum = e.target.value;
+          saveState();
+        });
+        document.getElementById('student-number').addEventListener('input', e => {
+          state.student.number = e.target.value;
+          saveState();
+        });
+        document.getElementById('student-name').addEventListener('input', e => {
+          state.student.name = e.target.value;
+          saveState();
+        });
+
+        // モード切り替え
+        document.getElementById('tab-mode-single').addEventListener('click', () => switchMode('single'));
+        document.getElementById('tab-mode-table').addEventListener('click', () => switchMode('table'));
+
+        // ヒントモーダル
+        document.getElementById('btn-hint').addEventListener('click', openHintModal);
+        document.getElementById('close-hint-btn').addEventListener('click', closeHintModal);
+        document.getElementById('close-hint-footer-btn').addEventListener('click', closeHintModal);
+        hintModal.addEventListener('click', e => {
+          if (e.target === hintModal) closeHintModal();
+        });
+
+        // 画像保存 & 印刷
+        document.getElementById('btn-save-image').addEventListener('click', exportAsPngImage);
+        document.getElementById('btn-print').addEventListener('click', handlePrint);
+
+        // リセットモーダル
+        const resetModal = document.getElementById('reset-modal');
+        document.getElementById('btn-reset').addEventListener('click', () => {
+          resetModal.classList.add('open');
+        });
+        document.getElementById('close-reset-btn').addEventListener('click', () => {
+          resetModal.classList.remove('open');
+        });
+        document.getElementById('cancel-reset-btn').addEventListener('click', () => {
+          resetModal.classList.remove('open');
+        });
+        resetModal.addEventListener('click', e => {
+          if (e.target === resetModal) resetModal.classList.remove('open');
+        });
+        document.getElementById('confirm-reset-btn').addEventListener('click', () => {
+          const keepFurigana = state.furigana;
+          const keepMode = state.mode;
+          const keepStudent = { ...state.student };
+          state = createInitialState();
+          state.furigana = keepFurigana;
+          state.mode = keepMode;
+          state.student = keepStudent;
+          saveState();
+          switchMode(state.mode);
+          resetModal.classList.remove('open');
+          showToast('入力内容をすべて消去しました。');
+        });
+      }
+
+      // 初期起動
+      applyFuriganaState();
+      syncStudentInputs();
+      switchMode(state.mode);
+      initEvents();
+    })();
+  </script>
+</body>
+</html>
